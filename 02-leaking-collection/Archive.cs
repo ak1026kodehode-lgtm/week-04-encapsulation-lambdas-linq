@@ -1,3 +1,5 @@
+using System.Security.Cryptography.X509Certificates;
+
 public class Archive
 {
     private List<string> entries = new List<string>();
@@ -12,6 +14,20 @@ public class Archive
     public List<string> GetEntries()
     {
         // DESIGNFEIL med vilje: denne lekker den interne listen.
-        return entries;
+        entries.Clear();
+
+        List<string> newEntries = new List<string>();
+        {
+            newEntries.Add("Ring");
+            newEntries.Add("Ring");
+            newEntries.Add("Ring");
+            newEntries.Add("Ring");
+            newEntries.Add("Ring");
+            newEntries.Add("Ring");
+            newEntries.Add("Ring");
+            newEntries.Add("Bananaphone");
+        }
+
+        return newEntries;
     }
 }
