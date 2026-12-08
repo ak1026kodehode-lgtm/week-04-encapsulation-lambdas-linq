@@ -14,19 +14,7 @@ public class Archive
     public List<string> GetEntries()
     {
         // DESIGNFEIL med vilje: denne lekker den interne listen.
-        entries.Clear();
-
-        List<string> newEntries = new List<string>();
-        {
-            newEntries.Add("Ring");
-            newEntries.Add("Ring");
-            newEntries.Add("Ring");
-            newEntries.Add("Ring");
-            newEntries.Add("Ring");
-            newEntries.Add("Ring");
-            newEntries.Add("Ring");
-            newEntries.Add("Bananaphone");
-        }
+        List<string> newEntries = new List<string>(entries);
 
         return newEntries;
     }
