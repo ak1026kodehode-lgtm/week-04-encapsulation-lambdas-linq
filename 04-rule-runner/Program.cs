@@ -10,5 +10,13 @@ static void PrintMatching(List<int> values, Func<int, bool> condition)
 static bool IsHighReading(int value)
 {
     // TODO: Definer "high" som minst 60.
+
+    Func<int, bool> isHigh = x => x >= 60;
+
+    if (isHigh(value))
+    {
+        return true;
+    }
+
     return false;
 }
