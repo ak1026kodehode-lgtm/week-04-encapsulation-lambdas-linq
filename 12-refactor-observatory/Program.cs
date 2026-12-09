@@ -1,11 +1,9 @@
-List<Artifact> artifacts = new List<Artifact>
-{
-    new Artifact("Echo Stone", "Moon", 73),
-    new Artifact("Broken Compass", "Earth", 12),
-    new Artifact("Glass Seed", "Mars", 48),
-    new Artifact("Signal Cube", "Moon", 91),
-    new Artifact("Cold Lens", "Europa", 28)
-};
+ArtifactService artifacts = new ArtifactService();
+artifacts.Add(new Artifact("Echo Stone", "Moon", 73));
+artifacts.Add(new Artifact("Broken Compass", "Earth", 12));
+artifacts.Add(new Artifact("Glass Seed", "Mars", 48));
+artifacts.Add(new Artifact("Signal Cube", "Moon", 91));
+artifacts.Add(new Artifact("Cold Lens", "Europa", 28));
 
 while (true)
 {
@@ -20,14 +18,17 @@ while (true)
 
     if (choice == "1")
     {
-        foreach (Artifact artifact in artifacts)
+        foreach (Artifact artifact in artifacts.GetAll())
         {
             Console.WriteLine($"{artifact.Name} | {artifact.Origin} | {artifact.Risk}");
         }
     }
     else if (choice == "2")
     {
-        List<Artifact> highRisk = artifacts.Where(a => a.Risk >= 60).ToList();
+        List<Artifact> highRisk = artifacts.GetAll()
+            .Where(a => a.Risk >= 60)
+            .ToList();
+
         foreach (Artifact artifact in highRisk)
         {
             Console.WriteLine($"{artifact.Name} | {artifact.Risk}");
@@ -40,7 +41,7 @@ while (true)
 
         if (!string.IsNullOrWhiteSpace(origin))
         {
-            List<Artifact> matches = artifacts
+            List<Artifact> matches = artifacts.GetAll()
                 .Where(a => a.Origin.Equals(origin, StringComparison.OrdinalIgnoreCase))
                 .ToList();
 
@@ -61,17 +62,3 @@ while (true)
 }
 
 // TODO: Refaktorer den fungerende monolitten til tydelige ansvar/layers.
-
-public class Artifact
-{
-    public string Name { get; set; }
-    public string Origin { get; set; }
-    public int Risk { get; set; }
-
-    public Artifact(string name, string origin, int risk)
-    {
-        Name = name;
-        Origin = origin;
-        Risk = risk;
-    }
-}
