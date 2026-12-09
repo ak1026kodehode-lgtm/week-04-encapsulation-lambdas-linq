@@ -12,3 +12,10 @@ static void PrintMatching(List<int> values, Func<int, bool> condition)
         }
     }
 }
+
+PrintMatching(readings, value =>
+{
+    int distanceFromCenter = Math.Abs(value - 50);
+    bool InRange = distanceFromCenter <= 10;
+    return InRange;
+});
