@@ -11,6 +11,7 @@ public List<Artifact> FindArtifacts(Func<Artifact, bool> condition)
 Metoden skal bruke den innsendte conditionen til å velge hvilke objekter som returneres.
 
 Kall metoden med flere lambdas:
+
 - høy risiko
 - bestemt origin
 - navn som inneholder en tekstbit
