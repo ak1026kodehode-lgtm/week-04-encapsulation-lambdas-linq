@@ -11,4 +11,18 @@ public class ArtifactService
     {
         return artifacts.ToList();
     }
+
+    public List<Artifact> GetHighRisk(int minRisk = 60)
+    {
+        return artifacts
+            .Where(a => a.Risk >= minRisk)
+            .ToList();
+    }
+
+    public List<Artifact> FindByOrigin(string origin)
+    {
+        return artifacts
+            .Where(a => a.Origin.Equals(origin, StringComparison.OrdinalIgnoreCase))
+            .ToList();
+    }
 }

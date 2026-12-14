@@ -25,11 +25,7 @@ while (true)
     }
     else if (choice == "2")
     {
-        List<Artifact> highRisk = artifacts.GetAll()
-            .Where(a => a.Risk >= 60)
-            .ToList();
-
-        foreach (Artifact artifact in highRisk)
+        foreach (Artifact artifact in artifacts.GetHighRisk())
         {
             Console.WriteLine($"{artifact.Name} | {artifact.Risk}");
         }
@@ -41,11 +37,7 @@ while (true)
 
         if (!string.IsNullOrWhiteSpace(origin))
         {
-            List<Artifact> matches = artifacts.GetAll()
-                .Where(a => a.Origin.Equals(origin, StringComparison.OrdinalIgnoreCase))
-                .ToList();
-
-            foreach (Artifact artifact in matches)
+            foreach (Artifact artifact in artifacts.FindByOrigin(origin))
             {
                 Console.WriteLine(artifact.Name);
             }
