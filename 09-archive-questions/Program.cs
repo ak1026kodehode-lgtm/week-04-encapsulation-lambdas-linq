@@ -5,10 +5,11 @@ List<Artifact> artifacts = new List<Artifact>
     new Artifact("Glass Seed", "Mars", 48),
     new Artifact("Signal Cube", "Moon", 91),
     new Artifact("Dust Crown", "Mars", 65),
-    new Artifact("Cold Lens", "Europa", 28)
+    new Artifact("Cold Lens", "Europa", 28),
+    new Artifact("Mega Cat", "Venus", 45)
 };
 
-var VeryHighRisk = artifacts.Any(x => x.Risk >= 90);
+var VeryHighRisk = artifacts.Any(x => x.Risk > 90);
 
 if (VeryHighRisk)
 {
@@ -27,15 +28,15 @@ var CountArtifacts = artifacts.Count();
 
 Console.WriteLine($"There are a total of {CountArtifacts} artifacts");
 
-var MarsExist = artifacts.Any(x => x.Origin == "Mars");
+var VenusExist = artifacts.Any(x => x.Origin == "Venus");
 
-if (MarsExist)
+if (VenusExist)
 {
-    Console.WriteLine("Mars exists");
+    Console.WriteLine("Venus exists");
 }
 else
 {
-    Console.WriteLine("Mars doesn't exist");
+    Console.WriteLine("Venus doesn't exist");
 }
 
 // TODO: Bruk Any og Count til å svare på spørsmålene.
