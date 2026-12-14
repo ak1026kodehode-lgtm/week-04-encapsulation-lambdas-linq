@@ -16,11 +16,9 @@ static void PrintMatching(List<int> values, Func<int, bool> condition)
     }
 }
 
-var Between40And80 = readings.Where(x => x > 20 && x < 60);
-
 Console.WriteLine("Greater than 60:");
 PrintMatching(readings, x => x >= 60);
 Console.WriteLine("Odd Numbers:");
 PrintMatching(readings, x => x % 2 == 1);
-Console.WriteLine("Between 40 and 80:");
+Console.WriteLine("Between 20 and 60:");
 PrintMatching(readings, x => x > 20 && x < 60);
