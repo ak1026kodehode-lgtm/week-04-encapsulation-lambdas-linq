@@ -12,10 +12,8 @@ public class SpecimenVault
     public bool Remove(string specimen)
     {
         // TODO
-
-        specimens.Remove(specimen);
         
-        return false;
+        return specimens.Remove(specimen);
     }
 
     public void PrintAll()
